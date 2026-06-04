@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.2"
+             xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence
+                                 http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd">
+
+    <!-- BÀI 1: persistence unit name là PolyOE -->
+    <persistence-unit name="PolyOE" transaction-type="RESOURCE_LOCAL">
+
+        <!-- Khai báo lớp thực thể -->
+        <class>entity.User</class>
+
+        <properties>
+            <!-- SQL Server Driver -->
+            <property name="javax.persistence.jdbc.driver"
+                      value="com.microsoft.sqlserver.jdbc.SQLServerDriver"/>
+
+            <!-- URL kết nối đến CSDL PolyOE -->
+            <!-- *** Thay 'localhost' và '1433' nếu dùng cổng/host khác *** -->
+            <property name="javax.persistence.jdbc.url"
+                      value="jdbc:sqlserver://localhost:1433;databaseName=PolyOE;encrypt=true;trustServerCertificate=true"/>
+
+            <!-- *** Thay username và password SQL Server của bạn *** -->
+            <property name="javax.persistence.jdbc.user"     value="sa"/>
+            <property name="javax.persistence.jdbc.password" value="hieu150807"/>
+
+            <!-- Dialect cho SQL Server -->
+            <property name="hibernate.dialect"
+                      value="org.hibernate.dialect.SQLServer2012Dialect"/>
+
+            <!-- Hiển thị câu SQL trong console -->
+            <property name="hibernate.show_sql"   value="true"/>
+            <property name="hibernate.format_sql" value="false"/>
+        </properties>
+
+    </persistence-unit>
+</persistence>

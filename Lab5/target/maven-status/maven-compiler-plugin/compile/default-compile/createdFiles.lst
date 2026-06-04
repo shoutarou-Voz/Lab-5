@@ -1,0 +1,6 @@
+entity\User.class
+servlet\UserServlet.class
+dao\UserDAO.class
+test\UserTest.class
+utils\JpaUtils.class
+manager\UserManager.class
